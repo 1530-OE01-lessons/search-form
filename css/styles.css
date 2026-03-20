@@ -1,0 +1,160 @@
+:root {
+    --nav: #020617;
+    --main-text: #1e293b;
+    --white: #f8fafc;
+    --nav-accent: #f59e0b;
+    --accent: #d97706;
+    --lg-text: 3.625rem;
+    --md-text: 2.0625rem;
+    --sm-text: 0.85rem;
+}
+
+body {
+    background-color: var(--white);
+    color: var(--main-text);
+    font-family: "Inter", sans-serif;
+}
+
+/** utility **/
+.flex-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.inner-container {
+    max-width: 60rem; /**960px**/
+    margin: auto;
+}
+
+.sr-only {
+    position: absolute;
+    left: -9999px;
+    top:-9999px;
+}
+
+/**  typography **/
+
+h1, h2 {
+    font-weight: 300;
+}
+
+h1 {
+    font-size: var(--md-text);
+}
+
+h2 { 
+    font-size: var(--lg-text);
+}
+
+p {
+    margin-bottom: 1rem;;
+}
+
+.lead {
+    color: var(--accent);
+    font-size: var(--md-text);
+}
+
+a {
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover,
+a:focus {
+    color: var(--nav-accent);
+}
+
+ul {
+    padding: 0;
+}
+
+/** header **/
+header {
+    background-color: var(--nav);
+    color: var(--white);
+    padding: 0.5rem;
+}
+
+header > div.flex-container {
+    justify-content: space-between;
+}
+
+header button {
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: var(--sm-text);
+    text-align: center;
+    transition: color 0.3s;
+}
+
+header button svg {
+    display: block;
+    margin: auto;
+    width: 2rem;
+}
+
+header button:hover,
+header button:focus {
+    color: var(--nav-accent);
+}
+
+header form {
+    background-color: var(--main-text);
+    position: absolute;
+    left: 0;
+    top: 4.5rem;
+    width: 100%;
+    padding: 2rem 1rem;;
+}
+
+header form .flex-container {
+    gap: 0;
+}
+
+header form input {
+    border: none;
+    height: 2.5rem;
+    padding: 0.5rem;
+}
+
+header form input[type="search"] {
+    border-radius: 0.25rem 0 0 0.25rem;
+    width: 100%;
+}
+
+header form input[type="submit"] {
+    border-radius: 0 0.25rem 0.25rem 0;
+    background-color: var(--accent);
+    color: var(--white);
+    transition: background-color 0.3s;
+}
+
+header form input[type="submit"]:hover,
+header form input[type="submit"]:focus {
+    background-color: var(--nav-accent);
+}
+
+/** These are the exact same classes used with the hamburger and dropdown menus **/
+
+.collapsed {
+    max-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+}
+
+/** special classes created by js**/
+.expanded {
+    opacity: 1;
+    max-height: 100vh; /** or use unset **/
+    visibility: visible;
+}
+
+main {
+    min-height: calc(100vh - 4.5rem);
+    padding: 1rem;
+}
